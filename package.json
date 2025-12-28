@@ -1,0 +1,57 @@
+{
+  "name": "swapped-onramp",
+  "version": "0.1.0",
+  "description": "A lightweight, type-safe TypeScript SDK for integrating Swapped.com's crypto on-ramp widget into web applications",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs",
+      "browser": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "bun run build:types && bun run build:bundle",
+    "build:types": "tsc --project tsconfig.build.json",
+    "build:bundle": "bun build ./src/index.ts --target browser --format esm --outfile ./dist/index.js && bun build ./src/index.ts --target node --format cjs --outfile ./dist/index.cjs",
+    "dev": "bun --watch ./src/index.ts",
+    "test": "bun test",
+    "lint": "tsc --noEmit",
+    "lint:fix": "tsc --noEmit"
+  },
+  "keywords": [
+    "swapped",
+    "crypto",
+    "onramp",
+    "widget",
+    "iframe",
+    "typescript",
+    "sdk"
+  ],
+  "author": {
+    "name": "xpriori",
+    "url": "https://github.com/phtn"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/phtn/swapped-onramp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/phtn/swapped-commerce-sdk/issues"
+  }
+}
